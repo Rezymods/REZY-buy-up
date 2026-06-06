@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>REZY STORE</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #000;
+    color: #fff;
+}
+
+/* STAR */
+.star {
+    position: fixed;
+    top: 10px;
+    left: 10px;
+    font-size: 22px;
+    cursor: pointer;
+    user-select: none;
+    z-index: 9999;
+}
+
+/* PANEL */
+.panel {
+    position: fixed;
+    top: 0;
+    left: -50%;
+    width: 50%;
+    height: 100%;
+    background: #111;
+    display: flex;
+    flex-direction: column;
+    padding: 15px;
+    box-sizing: border-box;
+    z-index: 999;
+    opacity: 0;
+    transition: 0.5s ease;
+    overflow-y: auto;
+}
+
+.panel.active {
+    left: 0;
+    opacity: 1;
+}
+
+/* gambar pengganti video */
+.panel img {
+    width: 100%;
+    border: 1px solid #fff;
+}
+
+.info {
+    margin-top: 10px;
+    font-size: 14px;
+    white-space: pre-line;
+}
+
+.link-text {
+    display: inline-block;
+    font-weight: bold;
+    color: white;
+    text-decoration: none;
+    border-bottom: 1px solid white;
+    padding-bottom: 2px;
+    font-size: 12px;
+}
+
+.spacer {
+    margin-top: 25px;
+}
+
+.instructions {
+    margin-top: 10px;
+    font-size: 11px;
+    white-space: pre-line;
+    line-height: 1.4;
+    border: 1px solid #333;
+    padding: 10px;
+}
+
+.img-box {
+    margin-top: 15px;
+}
+
+.img-box img {
+    width: 100%;
+    border: 1px solid #fff;
+}
+
+.cara-box {
+    margin-top: 15px;
+    font-size: 11px;
+    white-space: pre-line;
+    line-height: 1.4;
+    border: 1px solid #333;
+    padding: 10px;
+}
+
+.thanks {
+    margin-top: 20px;
+    text-align: center;
+    font-size: 14px;
+    font-weight: bold;
+    letter-spacing: 3px;
+}
+
+.btn {
+    width: 100%;
+    padding: 10px;
+    margin-top: 10px;
+    background: black;
+    color: white;
+    border: 1px solid white;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.close-wrapper {
+    margin-top: auto;
+    padding-bottom: 50px;
+}
+
+/* LOGIN */
+.center {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+.box {
+    text-align: center;
+    width: 340px;
+    padding: 25px;
+    border: 2px solid #fff;
+}
+
+.box img {
+    width: 260px;
+    height: 130px;
+    object-fit: cover;
+    margin-bottom: 20px;
+    filter: grayscale(100%);
+    border: 1px solid #fff;
+}
+
+/* QR PAGE */
+#qrPage {
+    position: fixed;
+    inset: 0;
+    background: black;
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 99999;
+}
+
+#qrPage img {
+    width: 90%;
+    max-height: 90vh;
+    object-fit: contain;
+    border: 2px solid white;
+}
+</style>
+</head>
+
+<body>
+
+<!-- STAR -->
+<div class="star" id="star" onclick="openPanel()">★</div>
+
+<!-- PANEL -->
+<div class="panel" id="panel">
+
+    <!-- VIDEO DIGANTI GAMBAR -->
+    <img src="https://i.ibb.co.com/gFHqX91n/ssstik-io-1780714878486.webp">
+
+    <div class="info">
+GOD : ALLAH
+ADMIN : REZY
+BOT : BOT REZY
+MEMBER : GB REZY
+    </div>
+
+    <div class="info">LINK GB :</div>
+
+    <a class="link-text" href="https://chat.whatsapp.com/FMSwYzZBjhB5idmWZsN6iH?s=cl&p=a&mlu=1" target="_blank">
+    OPEN GB
+    </a>
+
+    <div class="spacer"></div>
+
+    <div class="info">CHAT PRIBADI :</div>
+
+    <a class="link-text" href="https://wa.me/6283871401170" target="_blank">
+    CLICK
+    </a>
+
+    <div class="instructions">
+Jika masuk di GB REZY hal pertama yg dilakukan adalah      
+- mengetik P      
+    </div>
+
+    <!-- FOTO KEDUA DIGANTI -->
+    <div class="img-box">
+        <img src="https://i.ibb.co.com/qYggVTmK/quality-restoration-20260606100912604.jpg">
+    </div>
+
+    <div class="cara-box">
+CARA YG BENAR :
+1. BUKA WHATSAPP
+2. PILIH FOTO
+3. KETIK .done
+    </div>
+
+    <div class="thanks">
+T R I M A K A S I H
+    </div>
+
+    <div class="close-wrapper">
+        <button class="btn" onclick="closePanel()">TUTUP</button>
+    </div>
+
+</div>
+
+<!-- LOGIN -->
+<div class="center" id="loginPage">
+    <div class="box">
+
+        <img src="https://i.ibb.co.com/chgHrpgK/IMG-20260605-WA0002.jpg">
+
+        <h3>REZY STORE</h3>
+
+        <div style="margin:15px 0; font-size:14px;">
+            TEKAN OPSI BINTANG DI KIRI ATAS
+        </div>
+
+        <button class="btn" onclick="showQR()">CETAK QR</button>
+
+    </div>
+</div>
+
+<!-- QR FULLSCREEN -->
+<div id="qrPage" onclick="closeQR()">
+    <img src="https://i.ibb.co.com/xqVK0bXg/qr-ID1026493880227-20-04-26-177668377-1776683783282.jpg">
+</div>
+
+<script>
+function openPanel() {
+    document.getElementById("panel").classList.add("active");
+}
+
+function closePanel() {
+    document.getElementById("panel").classList.remove("active");
+}
+
+function showQR() {
+    document.getElementById("qrPage").style.display = "flex";
+}
+
+function closeQR() {
+    document.getElementById("qrPage").style.display = "none";
+}
+</script>
+
+</body>
+</html>
